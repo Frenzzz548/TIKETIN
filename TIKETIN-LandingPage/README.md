@@ -17,30 +17,28 @@ Edisi ini direkonstruksi dari implementasi publik proyek utama karena riwayat Gi
 
 ## Teknologi yang digunakan
 
-| Komponen | Versi yang diverifikasi |
-| --- | --- |
-| PHP | 8.5.12 |
-| CodeIgniter 4 | 4.7.6 |
-| Composer | 2.11.1 |
-| MariaDB | 10.11.16, port 3307 |
-| Bootstrap | 5.3.8 |
-| Bootstrap Icons | 1.13.2 |
-| Inter Variable | 5.2.8 melalui Fontsource |
-| PHPUnit | 10.5.67 |
+| Komponen        | Versi yang diverifikasi  |
+| --------------- | ------------------------ |
+| PHP             | 8.5.12                   |
+| CodeIgniter 4   | 4.7.6                    |
+| Composer        | 2.11.1                   |
+| MariaDB         | 10.11.16, port 3307      |
+| Bootstrap       | 5.3.8                    |
+| Bootstrap Icons | 1.13.2                   |
+| Inter Variable  | 5.2.8 melalui Fontsource |
+| PHPUnit         | 10.5.67                  |
 
 Bootstrap, ikon, font, dan gambar dilayani dari direktori public/assets. Dependency PHP mengikuti composer.lock.
 
 ## Desain antarmuka
 
-[Referensi landing page dosen](references/Referensi_Landing_Page.png) menempatkan pesan utama di kiri hero, ilustrasi ponsel di kanan, dan kategori serta kartu sesudah hero. TIKETIN menggunakan susunan tersebut dengan komposisi gambar orisinal, navbar sederhana, dan palet berikut. Asal visual dan lisensi tercatat di [ASSETS.md](docs/ASSETS.md).
-
-| Token | Nilai |
-| --- | --- |
-| Navy / radius dasar | #0B2040 · 8 px |
+| Token                        | Nilai                         |
+| ---------------------------- | ----------------------------- |
+| Navy / radius dasar          | #0B2040 · 8 px               |
 | Primary / secondary / accent | #123B72 · #2563EB · #F59E0B |
-| Latar / permukaan | #F1F5F9 · #FFFFFF |
-| Teks utama / sekunder | #0F172A · #475569 |
-| Border / sukses / error | #E2E8F0 · #15803D · #DC2626 |
+| Latar / permukaan            | #F1F5F9 · #FFFFFF            |
+| Teks utama / sekunder        | #0F172A · #475569            |
+| Border / sukses / error      | #E2E8F0 · #15803D · #DC2626 |
 
 ## Implementasi landing page
 
@@ -76,11 +74,9 @@ Kartu memuat poster, kategori, tanggal WIB, lokasi, harga terendah yang masih da
 
 ![Penelusuran dan kartu event desktop](docs/screenshots/03-event-discovery.png)
 
-### 7. Cara Beli
+### 7. Cara Beli & Footer
 
 Empat ilustrasi memperkenalkan rencana alur dari pencarian hingga e-ticket. Edisi tugas berhenti pada katalog dan rincian tiket.
-
-### 8. Footer
 
 Footer menampilkan logo, konteks proyek PBKK, dan tautan ke bagian utama. Informasi bantuan menjelaskan sifat fiktif event dan batas fungsi edisi ini. [Komponen footer](app/Views/components/footer.php)
 
@@ -99,7 +95,7 @@ Grid katalog menyesuaikan jumlah kolom dengan lebar layar. Tampilan mobile memak
 
 MariaDB memakai konfigurasi lokal di .env, kolasi utf8mb4_unicode_ci, dan zona waktu aplikasi Asia/Jakarta. Empat tabel domain menyimpan penyelenggara fiktif tanpa akun, kategori, event, dan jenis tiket. Tabel migrations mencatat versi skema. FK menjaga hubungan event dengan penyelenggara serta kategori dan mengikat jenis tiket ke event. DatabaseSeeder mengisi lima kategori, sepuluh event, dan enam belas jenis tiket. Tanggal demo dihitung relatif terhadap hari seeding dan pengulangan seeder mempertahankan data yang sudah ada.
 
-~~~mermaid
+```mermaid
 flowchart LR
     A[Browser] --> B[Routes GET]
     B --> C[HomeController]
@@ -108,11 +104,11 @@ flowchart LR
     D --> C
     C --> F[View publik]
     F --> A
-~~~
+```
 
 ## Struktur folder
 
-~~~text
+```text
 TIKETIN-LandingPage/
 ├── app/
 │   ├── Config/
@@ -130,44 +126,40 @@ TIKETIN-LandingPage/
 ├── composer.json
 ├── composer.lock
 └── spark
-~~~
+```
 
 ## Instalasi dan menjalankan aplikasi
 
 Gunakan PHP 8.2 atau lebih baru dengan intl, mbstring, MySQLi, dan ekstensi yang diperiksa Composer. Contoh berikut memakai MariaDB yang sudah berjalan pada 127.0.0.1:3307. Ganti lokasi mysql.exe dan akun basis data sesuai instalasi. Tambahkan opsi -p untuk memasukkan sandi secara interaktif bila akun membutuhkannya.
 
-~~~powershell
+```powershell
 Set-Location 'C:\Kuliah\Semester 5\PBKK\TIKETIN-LandingPage'
 composer install --prefer-dist --no-interaction
 composer check-platform-reqs
 if (-not (Test-Path -LiteralPath '.env')) { Copy-Item -LiteralPath '.env.example' -Destination '.env' }
-~~~
+```
 
 Isi database.default.username dan database.default.password di .env. Isi pasangan database.tests bila akan menjalankan PHPUnit. Untuk instalasi baru, buat skema berikut setelah memverifikasi port dan identitas server.
 
-~~~powershell
+```powershell
 $db = 'C:\xampp\mysql\bin\mysql.exe'
 & $db --protocol=TCP -h 127.0.0.1 -P 3307 -u root -e 'SELECT @@port, @@version, @@datadir;'
 & $db --protocol=TCP -h 127.0.0.1 -P 3307 -u root -e 'CREATE DATABASE db_tiketin_landing CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'
 php spark migrate
 php spark db:seed DatabaseSeeder
 php spark serve --host 127.0.0.1 --port 8081
-~~~
+```
 
 Buka [TIKETIN Landing Page](http://127.0.0.1:8081/). Document root aplikasi adalah public/.
 
 ## Hasil pengujian
 
-Pada 3 Desember 2026, PHPUnit menyelesaikan **9 tes dan 114 assertion** pada db_tiketin_landing_test. Tes mencakup pencarian nama, venue, dan alamat, filter kategori tunggal dan gabungan, visibilitas event, perhitungan harga dan stok dari database, escaping, serta poster cadangan. Migrasi dan dua eksekusi seeder menghasilkan empat tabel domain, satu tabel metadata, dua penyelenggara, lima kategori, sepuluh event, dan enam belas jenis tiket.
-
-Chrome membuka aplikasi tujuan dengan HTTP 200 pada 1440 × 960 dan 390 × 844 px. Pencarian, kategori, filter gabungan, detail publik, navigasi mobile, dan aset lokal berhasil diperiksa tanpa overflow horizontal atau error browser. Delapan gambar pada README berasal dari sesi tersebut. Daftar rute berisi tiga GET publik. Pemeriksaan URL langsung mengonfirmasi endpoint dari tahap lanjutan tidak tersedia.
-
 Untuk menjalankan suite lokal, siapkan skema uji terpisah dan akun yang berwenang di .env. Suite akan menjalankan migrasi dan membatalkan perubahan fixture setelah setiap tes.
 
-~~~powershell
+```powershell
 & 'C:\xampp\mysql\bin\mysql.exe' --protocol=TCP -h 127.0.0.1 -P 3307 -u root -e 'CREATE DATABASE db_tiketin_landing_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'
 php vendor/bin/phpunit --colors=never
-~~~
+```
 
 ## Kesimpulan
 
