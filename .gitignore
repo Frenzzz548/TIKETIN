@@ -1,144 +1,30 @@
-#-------------------------
-# Operating Specific Junk Files
-#-------------------------
+# Cakupan sementara untuk pengumpulan PBKK.
+# Saat aplikasi utama siap dirilis, sesuaikan daftar izin di bawah.
+# Pulihkan petunjuk ignore untuk runtime dan data privat sebelum menambah source.
+/*
+!/.gitignore
+!/README.md
+!/TIKETIN-LandingPage/
 
-# OS X
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# OS X Thumbnails
-._*
-
-# Windows image file caches
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-
-# Recycle Bin used on file shares
-$RECYCLE.BIN/
-
-# Windows Installer files
-*.cab
-*.msi
-*.msm
-*.msp
-
-# Windows shortcuts
-*.lnk
-
-# Linux
-*~
-
-# KDE directory preferences
-.directory
-
-# Linux trash folder which might appear on any partition or disk
-.Trash-*
-
-#-------------------------
-# Environment Files
-#-------------------------
-# These should never be under version control,
-# as it poses a security risk.
+# Instruksi internal dan file lokal pada setiap tingkat.
+[Aa][Gg][Ee][Nn][Tt][Ss].md
+.agents/
+.codex/
+CLAUDE.md
 .env
 .env.*
-!.env.example
-/.tiketin-*
-/.tools/
-/writable/exports/*
-!/writable/exports/index.html
-/public/uploads/posters/*
-!/public/uploads/posters/index.html
-*.sql.bak
+!/TIKETIN-LandingPage/.env.example
 *.zip
 *.log
+*.tmp
+*.bak
 *.pem
 *.key
 *.p12
 *.pfx
-*.pyc
 __pycache__/
 .phpunit.cache/
-.vagrant
-Vagrantfile
-
-#-------------------------
-# Temporary Files
-#-------------------------
-/writable/cache/*
-!/writable/cache/index.html
-
-/writable/logs/*
-!/writable/logs/index.html
-
-/writable/session/*
-!/writable/session/index.html
-
-/writable/uploads/*
-!/writable/uploads/index.html
-
-/writable/debugbar/*
-!/writable/debugbar/index.html
-
-php_errors.log
-
-#-------------------------
-# User Guide Temp Files
-#-------------------------
-/user_guide_src/build/*
-/user_guide_src/cilexer/build/*
-/user_guide_src/cilexer/dist/*
-/user_guide_src/cilexer/pycilexer.egg-info/*
-
-#-------------------------
-# Test Files
-#-------------------------
-/tests/coverage*
-
-# Don't save phpunit under version control.
-/phpunit
-
-#-------------------------
-# Composer
-#-------------------------
-/vendor/
-
-#-------------------------
-# IDE / Development Files
-#-------------------------
-
-# Modules Testing
-_modules/*
-
-# phpenv local config
-.php-version
-
-# Jetbrains editors (PHPStorm, etc)
-.idea/
-*.iml
-
-# NetBeans
-/nbproject/
-/build/
-/nbbuild/
-/dist/
-/nbdist/
-/nbactions.xml
-/nb-configuration.xml
-/.nb-gradle/
-
-# Sublime Text
-*.tmlanguage.cache
-*.tmPreferences.cache
-*.stTheme.cache
-*.sublime-workspace
-*.sublime-project
-.phpintel
-/api/
-
-# Visual Studio Code
-.vscode/
-
-/results/
-/phpunit.xml
+/TIKETIN-LandingPage/vendor/
+/TIKETIN-LandingPage/.tiketin-*
+/TIKETIN-LandingPage/build/
+/TIKETIN-LandingPage/tests/coverage*
