@@ -1,0 +1,3 @@
+.report-trend:not([hidden]) { display:block; width:100%; height:155px; }
+.report-table tfoot { font-weight:650; }
+progress, meter { accent-color: var(--tk-secondary); height:.65rem; }
