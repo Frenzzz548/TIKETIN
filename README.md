@@ -83,6 +83,8 @@ Buka [TIKETIN lokal](http://127.0.0.1:8080/). Konfigurasi server web menggunakan
 
 ## Demo PBKK
 
+Demo publik tersedia melalui PHP native Alwaysdata Free dan MariaDB cloud. Pembayaran di situs menggunakan simulasi akademik. Untuk akses portal staff, minta akun peran kepada pengelola demo melalui jalur privat. Customer dapat mendaftar melalui situs. [Buka demo publik TIKETIN](https://tiketin.alwaysdata.net/) · [Panduan deployment dan pembaruan](docs/DEPLOYMENT.md)
+
 1. Admin membuat draf event dan memilih organizer aktif. Organizer menambah kategori tiket, menentukan periode penjualan, menugaskan officer, dan menerbitkan event.
 2. Customer memilih tiket, mengisi peserta, lalu memilih **Simulasikan Pembayaran Berhasil**. Event gratis diselesaikan secara internal dengan nilai Rp 0.
 3. Dari booking lunas, buka **Lihat E-Ticket**. Officer dapat membaca QR atau memasukkan kode tiket pada event penugasan dalam jendela check-in.
@@ -102,7 +104,7 @@ php spark tiketin:audit-bookings
 
 [Bukti pengujian](docs/TESTING.md#stage-7--finalisasi-dan-publikasi) mencakup regresi, browser, konkurensi, audit integritas, dan instalasi bersih. [Matriks cakupan PRD](docs/REQUIREMENTS.md) menunjukkan fitur yang terverifikasi dan yang masih terbatas.
 
-Pembayaran lokal memakai simulasi. Transaksi Midtrans Sandbox eksternal dan webhook publik masih menunggu konfigurasi serta pengujian HTTPS. Pemindai QR sudah diuji melalui kamera fixture Chrome. Uji kamera fisik masih tertunda. Nilai simulasi dan Sandbox adalah transaksi uji. [Panduan pembayaran](docs/PAYMENT.md)
+Demo lokal dan demo publik memakai simulasi. Transaksi Midtrans Sandbox eksternal dan pengiriman webhook Midtrans aktual masih tertunda. Pemindai QR telah diuji melalui kamera fixture Chrome pada situs HTTPS. Uji perangkat kamera fisik masih tertunda. Nilai simulasi dan Sandbox adalah transaksi uji. [Panduan pembayaran](docs/PAYMENT.md)
 
 ## Dokumentasi
 

@@ -9,13 +9,16 @@ final class Payment extends BaseConfig
 {
     public string $provider = 'simulation';
     public bool $simulationEnabled = true;
+    public bool $publicDemoEnabled = false;
     public string $midtransEnvironment = 'sandbox';
     public string $serverKey = '';
     public string $clientKey = '';
 
     public function simulationAvailable(): bool
     {
-        return in_array(ENVIRONMENT, ['development', 'testing'], true) && $this->simulationEnabled;
+        return $this->simulationEnabled
+            && (in_array(ENVIRONMENT, ['development', 'testing'], true)
+                || (ENVIRONMENT === 'production' && $this->publicDemoEnabled));
     }
 
     public function sandboxAvailable(): bool

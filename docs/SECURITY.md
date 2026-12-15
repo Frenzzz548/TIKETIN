@@ -13,4 +13,4 @@
 
 Gunakan HTTP pada loopback untuk demo lokal. Untuk deployment, gunakan HTTPS, cookie Secure, public/ sebagai document root, akun database dengan hak terbatas, serta pengaturan aplikasi produksi. Simpan .env di luar document root. Gunakan kata sandi berbeda per akun dan siapkan backup database.
 
-Pemeriksaan mencakup kontrol aplikasi dan skenario regresi akademik. Sandbox eksternal, webhook publik, kamera fisik, dan verifikasi infrastruktur produksi masih berada di luar hasil uji. [Konfigurasi pembayaran](PAYMENT.md) · [Hasil pengujian](TESTING.md#stage-7--finalisasi-dan-publikasi)
+Pada deployment akademik, redirect HTTP ke HTTPS, cookie Secure/HttpOnly, CSRF, scope lintas peran, dan penolakan akses ke konfigurasi privat diverifikasi. Aplikasi memakai mode production. Hanya simulator akademik yang diaktifkan melalui konfigurasi server. Sandbox eksternal, pengiriman webhook aktual, dan kamera fisik masih berada di luar hasil uji. [Konfigurasi pembayaran](PAYMENT.md) · [Hasil pengujian publik](TESTING.md#stage-8--deployment-publik)

@@ -40,7 +40,7 @@ Jika simulasi gagal, percobaan berikutnya memakai booking, harga, dan reservasi 
 
 ## Menjalankan mode lokal
 
-Pengaturan awal untuk development terdapat di .env.example. Simulator menyediakan Virtual Account, e-wallet, serta QRIS dengan tombol hasil berhasil dan gagal. Halaman simulasi dan bukti transaksi menampilkan label non-finansial. Mutasi simulasi memerlukan customer pemilik, CSRF, dan percobaan ber-provider simulation. Kedua provider pembayaran berbayar dinonaktifkan pada environment production.
+Pengaturan awal untuk development terdapat di .env.example. Simulator menyediakan Virtual Account, e-wallet, serta QRIS dengan tombol hasil berhasil dan gagal. Halaman simulasi dan bukti transaksi menampilkan label non-finansial. Mutasi simulasi memerlukan customer pemilik, CSRF, dan percobaan ber-provider simulation. Pada mode production, simulasi memerlukan izin eksplisit `payment.publicDemoEnabled = true` dan `payment.simulationEnabled = true`. Midtrans Sandbox tetap terbatas pada development dan testing. [Pengaturan demo publik](DEPLOYMENT.md)
 
 ~~~ini
 CI_ENVIRONMENT = development
@@ -85,6 +85,6 @@ Rujukan perilaku penutupan tersedia di [Cancel Transaction](https://docs.midtran
 
 ## Verifikasi dan batas penerbitan
 
-Simulasi dan kontrol akses diuji terhadap MariaDB terisolasi, termasuk UI Chrome. Kontrak HTTP Midtrans diuji dengan respons terkontrol, termasuk status tidak ditemukan, signature, nominal, settlement duplikat, pembatalan, dan hasil terlambat. Transaksi eksternal Sandbox berstatus **BLOCKED** karena kunci Sandbox belum tersedia. Pengiriman webhook Midtrans aktual berstatus **BLOCKED** karena kunci dan endpoint HTTPS yang dijangkau Midtrans belum tersedia. [Bukti dan checklist Stage 4](TESTING.md#stage-4--booking--payment-engine)
+Simulasi dan kontrol akses diuji terhadap MariaDB terisolasi, termasuk UI Chrome. Kontrak HTTP Midtrans diuji dengan respons terkontrol, termasuk status tidak ditemukan, signature, nominal, settlement duplikat, pembatalan, dan hasil terlambat. Transaksi eksternal Sandbox serta pengiriman webhook Midtrans aktual masih memerlukan lingkungan uji yang berwenang dan kunci Sandbox. Deployment akademik menggunakan simulasi. [Bukti dan checklist Stage 4](TESTING.md#stage-4--booking--payment-engine)
 
 Stage 5 menerbitkan satu tiket per peserta sebagai bagian dari transaksi yang menyelesaikan booking. Simulasi, settlement gratis, dan settlement Midtrans terverifikasi memakai jalur penerbitan yang sama. Booking lama yang lunas dapat diproses dengan command tiketin:issue-tickets. [Alur dan rekonsiliasi tiket](DEVELOPMENT.md#stage-5--e-ticket--qr-validation)

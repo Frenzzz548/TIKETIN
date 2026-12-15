@@ -3,6 +3,7 @@
 namespace App\Database\Seeds;
 
 use CodeIgniter\Database\Seeder;
+use Config\Payment;
 use DateTimeImmutable;
 use DateTimeZone;
 use RuntimeException;
@@ -25,8 +26,12 @@ final class DemoDataSeeder extends Seeder
 
     public function run()
     {
-        if (! in_array(ENVIRONMENT, ['development', 'testing'], true)) {
-            throw new RuntimeException('Data demo hanya dapat dibuat di lingkungan development atau testing.');
+        $publicDemoSeed = ENVIRONMENT === 'production'
+            && is_cli()
+            && getenv('TIKETIN_SEED_PUBLIC_DEMO') === '1'
+            && config(Payment::class)->publicDemoEnabled;
+        if (! $publicDemoSeed && ! in_array(ENVIRONMENT, ['development', 'testing'], true)) {
+            throw new RuntimeException('Data demo memerlukan lingkungan lokal atau izin seeding demo publik melalui CLI.');
         }
 
         $zone = new DateTimeZone(config('App')->appTimezone);

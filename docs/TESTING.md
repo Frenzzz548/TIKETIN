@@ -360,3 +360,15 @@ Midtrans Sandbox eksternal, webhook HTTPS publik, dan pengujian infrastruktur pr
 ### Instalasi dari snapshot Git
 
 Arsip dari indeks yang disanitasi dipasang pada direktori kosong dan skema MariaDB sekali pakai. `composer install` dari lockfile dan `composer check-platform-reqs` lulus. Migrasi dan seed membuat 16 catatan migrasi serta 10 event demo. Setelah provisioning administrator terdapat delapan akun. Chrome membuka beranda, katalog, aset Bootstrap lokal, dan dasbor admin, lalu menjalankan alur empat peran termasuk penjualan organizer, check-in, dan tujuh ekspor CSV/PDF. Audit sebelum dan sesudah alur melaporkan nol anomali pada 16 pemeriksaan. Skema uji dibuang dan server uji dihentikan setelah verifikasi.
+
+## Stage 8 — Deployment publik
+
+Pada 15 Desember 2026, PHPUnit lokal lulus **70 tes dan 817 assertion**, dengan **0 gagal dan 0 dilewati**, sebelum dan sesudah perubahan deployment. CLI Linux mengonfirmasi simulasi produksi mati secara bawaan, dapat diaktifkan untuk demo, dan tetap tunduk pada switch simulasi. Midtrans Sandbox tetap nonaktif di production.
+
+PHP web dan CLI Alwaysdata terverifikasi pada 8.5.13, Composer pada 2.11.3, dan MariaDB cloud pada 11.8.10. Skema cloud kosong menerima 16 migrasi, 10 event, dan tujuh akun seed nonaktif. Audit integritas 16 pemeriksaan mencatat nol anomali pada cloud dan database development.
+
+Chrome nyata pada 1440, 834, dan 390 px memverifikasi login empat peran, pengelolaan event dan kategori, pencarian, penugasan, registrasi, booking gratis dan berbayar, settlement simulasi, QR dan PDF e-ticket, check-in manual dan video fixture, penolakan check-in ulang, arsip, serta tujuh laporan dengan filter event dan unduhan CSV/PDF yang cocok dengan tabel. Akun sementara dinonaktifkan setelah pengujian. Permintaan lintas peran, ekspor di luar kepemilikan organizer, dan check-in tanpa token CSRF ditolak. Cookie sesi menggunakan Secure, HttpOnly, dan SameSite=Lax.
+
+HTTP mengarah ke HTTPS. Beranda, katalog, login, registrasi, dan aset lokal mengembalikan 200. Pengujian akses eksternal terhadap `/.env`, `/app/`, `/writable/`, manifes Composer, `/.git/`, dan `/AGENTS.md` berakhir dengan 404. Sampel ukuran aplikasi aktif sekitar 21 MB, termasuk 18 MB dependensi dan 1,9 MB aset. PHP web mempunyai batas memori 256 MB dan waktu eksekusi 120 detik. Pada sampel CLI satu proses, puncak alokasi PHP tercatat 6 MiB untuk QR, 28 MiB setelah render PDF e-ticket, dan 36 MiB setelah render PDF laporan 25 baris. Angka ini mengukur sampel fiktif yang dijalankan berurutan, bukan pengujian beban.
+
+Sandbox eksternal, webhook aktual, dan kamera fisik masih tertunda. Perintah kedaluwarsa lulus uji sekali jalan. Penjadwalan berkala dapat ditambahkan melalui dashboard Alwaysdata. [Panduan deployment](DEPLOYMENT.md)

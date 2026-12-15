@@ -202,3 +202,9 @@ Rilis akademik mencakup aplikasi utama dan pengumpulan landing page mandiri. Apl
 Peninjauan Chrome menemukan kolom kategori tiket terlalu sempit pada tablet. Portal menggunakan menu lipat di bawah 992 px dan menjaga harga serta judul kolom tetap utuh. Kategori aktif pada draf event menampilkan bahwa penjualan menunggu event terbit. Ringkasan officer memperjelas jumlah peserta yang tercakup dan memberi petunjuk untuk menggeser tabel pada ponsel.
 
 Untuk pengujian instalasi, gunakan salinan publik yang bersih dan skema MariaDB baru di luar `db_tiketin`. Ikuti [panduan instalasi](../README.md#instalasi-di-powershell), jalankan migrasi dan seed demo, buat admin dengan sandi lokal, lalu buka beranda, katalog, dan dasbor. Cocokkan hasil dengan [pengujian Stage 7](TESTING.md#stage-7--finalisasi-dan-publikasi).
+
+## Stage 8 — Deployment publik
+
+Demo akademik memakai PHP native Alwaysdata Free, MariaDB cloud yang terpisah, dan document root `public/`. Simulasi di mode production memerlukan opt-in eksplisit. Seed demo untuk instalasi cloud kosong juga memerlukan izin CLI sekali pakai. Aplikasi cloud memakai konfigurasi serta runtime privat yang persisten, terpisah dari paket rilis.
+
+Preflight Linux, migrasi, seed fiktif, HTTPS, uji alur empat peran, dan regresi lokal telah selesai. Tugas penjadwalan berkala dikelola dari dashboard Alwaysdata. [Panduan deployment](DEPLOYMENT.md) · [Bukti Stage 8](TESTING.md#stage-8--deployment-publik)

@@ -81,7 +81,7 @@ Sumbernya adalah [PRD v1.0, halaman 4–9](../references/PRD_Aplikasi_TIKETIN_Co
 | --- | --- | --- | --- | --- |
 | NFR-001 | Homepage maksimal 3 detik dalam kondisi uji yang ditetapkan | 7 | Sebagian | Pengukuran navigasi Chrome lokal pada empat viewport dicatat di TESTING.md. Kondisi produksi dan jaringan lambat belum diuji. |
 | NFR-002 | Hash password yang aman | 2 | Selesai | Pembuatan, verifikasi, rehash, dan reset password melalui password_hash dan password_verify. |
-| NFR-003 | HTTPS untuk halaman transaksi | 4 | Sebagian | TLS wajib pada API Midtrans. Verifikasi HTTPS halaman aplikasi dan webhook menunggu host HTTPS yang berwenang. |
+| NFR-003 | HTTPS untuk halaman transaksi | 4, 8 | Selesai | HTTPS, redirect HTTP, cookie Secure, dan transaksi simulasi diverifikasi pada deployment akademik. Webhook Midtrans eksternal tetap tertunda pada FR-040. |
 | NFR-004 | CSRF pada formulir relevan | 2, 4 | Selesai | Mutasi akun dan transaksi memakai CSRF sesi. Pengecualian tepat pada webhook dengan signature dan GET Status. |
 | NFR-005 | Validasi input server | 7 | Sebagian | Katalog, akun, event, checkout, dan pembayaran menerapkan validasi server. |
 | NFR-006 | Pencegahan SQL injection dan XSS | 7 | Sebagian | Query Builder, binding, dan output escaping digunakan pada katalog dan portal termasuk transaksi. |
